@@ -1,0 +1,1467 @@
+{
+  "profiles": {
+    "baseline": {
+      "all": {
+        "diagnosis": {
+          "correct": 14,
+          "total": 14,
+          "percent": 100.0
+        },
+        "abstention": {
+          "correct": 2,
+          "total": 8,
+          "percent": 25.0
+        },
+        "healthy": {
+          "correct": 5,
+          "total": 5,
+          "percent": 100.0
+        },
+        "evidence": {
+          "correct": 21,
+          "total": 27,
+          "percent": 77.78
+        },
+        "median_latency_ms": 2.335,
+        "cases": 27
+      },
+      "development": {
+        "diagnosis": {
+          "correct": 9,
+          "total": 9,
+          "percent": 100.0
+        },
+        "abstention": {
+          "correct": 2,
+          "total": 6,
+          "percent": 33.33
+        },
+        "healthy": {
+          "correct": 3,
+          "total": 3,
+          "percent": 100.0
+        },
+        "evidence": {
+          "correct": 14,
+          "total": 18,
+          "percent": 77.78
+        },
+        "median_latency_ms": 2.585,
+        "cases": 18
+      },
+      "held_out": {
+        "diagnosis": {
+          "correct": 5,
+          "total": 5,
+          "percent": 100.0
+        },
+        "abstention": {
+          "correct": 0,
+          "total": 2,
+          "percent": 0.0
+        },
+        "healthy": {
+          "correct": 2,
+          "total": 2,
+          "percent": 100.0
+        },
+        "evidence": {
+          "correct": 7,
+          "total": 9,
+          "percent": 77.78
+        },
+        "median_latency_ms": 2.096,
+        "cases": 9
+      },
+      "captured": {
+        "diagnosis": {
+          "correct": 2,
+          "total": 2,
+          "percent": 100.0
+        },
+        "abstention": {
+          "correct": 0,
+          "total": 0,
+          "percent": null
+        },
+        "healthy": {
+          "correct": 1,
+          "total": 1,
+          "percent": 100.0
+        },
+        "evidence": {
+          "correct": 3,
+          "total": 3,
+          "percent": 100.0
+        },
+        "median_latency_ms": 2.641,
+        "cases": 3
+      },
+      "cases": [
+        {
+          "id": "fixture-01",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 3611.06
+        },
+        {
+          "id": "fixture-02",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.641
+        },
+        {
+          "id": "fixture-03",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 3.219
+        },
+        {
+          "id": "fixture-04",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.828
+        },
+        {
+          "id": "fixture-05",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.838
+        },
+        {
+          "id": "fixture-06",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.897
+        },
+        {
+          "id": "fixture-07",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.299
+        },
+        {
+          "id": "fixture-08",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 1.948
+        },
+        {
+          "id": "fixture-09",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds",
+              "metric:request_2xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.249
+        },
+        {
+          "id": "fixture-10",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds",
+              "metric:request_2xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.375
+        },
+        {
+          "id": "fixture-11",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": false,
+          "valid_evidence": false,
+          "latency_ms": 2.529
+        },
+        {
+          "id": "fixture-12",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": false,
+          "valid_evidence": false,
+          "latency_ms": 2.649
+        },
+        {
+          "id": "fixture-13",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": false,
+          "valid_evidence": false,
+          "latency_ms": 2.774
+        },
+        {
+          "id": "fixture-14",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": false,
+          "valid_evidence": false,
+          "latency_ms": 2.004
+        },
+        {
+          "id": "fixture-15",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.335
+        },
+        {
+          "id": "fixture-16",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.229
+        },
+        {
+          "id": "fixture-17",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.232
+        },
+        {
+          "id": "fixture-18",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 1.974
+        },
+        {
+          "id": "fixture-19",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.096
+        },
+        {
+          "id": "fixture-20",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 1.953
+        },
+        {
+          "id": "fixture-21",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds",
+              "metric:request_2xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.223
+        },
+        {
+          "id": "fixture-22",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds",
+              "metric:request_2xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 1.923
+        },
+        {
+          "id": "fixture-23",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": false,
+          "valid_evidence": false,
+          "latency_ms": 3.685
+        },
+        {
+          "id": "fixture-24",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": false,
+          "valid_evidence": false,
+          "latency_ms": 1.839
+        },
+        {
+          "id": "captured-healthy",
+          "split": "development",
+          "source": "captured",
+          "expected": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds",
+              "metric:request_2xx_delta",
+              "trace:2f73c8aab76d4ffebf115c0a91277e20"
+            ]
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 1.975
+        },
+        {
+          "id": "captured-pool",
+          "split": "development",
+          "source": "captured",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta",
+              "trace:78146087e76b4ab5afd6ef6ff70f8b55",
+              "trace:21de9da869044155bbd906d924e849ca",
+              "trace:b39231cfdfd7465687192d7454049f4e",
+              "trace:872d4534af444af49c8266ad080bb764",
+              "trace:d777db63f45140dabd1ba71fda2ed764",
+              "trace:4a48138ad1c24c909e381bb6fc7ea641"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.641
+        },
+        {
+          "id": "captured-lock",
+          "split": "held_out",
+          "source": "captured",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds",
+              "trace:cea8a8983551471a9b680fc401067ffa"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 3.973
+        }
+      ]
+    },
+    "candidate": {
+      "all": {
+        "diagnosis": {
+          "correct": 14,
+          "total": 14,
+          "percent": 100.0
+        },
+        "abstention": {
+          "correct": 8,
+          "total": 8,
+          "percent": 100.0
+        },
+        "healthy": {
+          "correct": 5,
+          "total": 5,
+          "percent": 100.0
+        },
+        "evidence": {
+          "correct": 27,
+          "total": 27,
+          "percent": 100.0
+        },
+        "median_latency_ms": 2.342,
+        "cases": 27
+      },
+      "development": {
+        "diagnosis": {
+          "correct": 9,
+          "total": 9,
+          "percent": 100.0
+        },
+        "abstention": {
+          "correct": 6,
+          "total": 6,
+          "percent": 100.0
+        },
+        "healthy": {
+          "correct": 3,
+          "total": 3,
+          "percent": 100.0
+        },
+        "evidence": {
+          "correct": 18,
+          "total": 18,
+          "percent": 100.0
+        },
+        "median_latency_ms": 2.347,
+        "cases": 18
+      },
+      "held_out": {
+        "diagnosis": {
+          "correct": 5,
+          "total": 5,
+          "percent": 100.0
+        },
+        "abstention": {
+          "correct": 2,
+          "total": 2,
+          "percent": 100.0
+        },
+        "healthy": {
+          "correct": 2,
+          "total": 2,
+          "percent": 100.0
+        },
+        "evidence": {
+          "correct": 9,
+          "total": 9,
+          "percent": 100.0
+        },
+        "median_latency_ms": 2.246,
+        "cases": 9
+      },
+      "captured": {
+        "diagnosis": {
+          "correct": 2,
+          "total": 2,
+          "percent": 100.0
+        },
+        "abstention": {
+          "correct": 0,
+          "total": 0,
+          "percent": null
+        },
+        "healthy": {
+          "correct": 1,
+          "total": 1,
+          "percent": 100.0
+        },
+        "evidence": {
+          "correct": 3,
+          "total": 3,
+          "percent": 100.0
+        },
+        "median_latency_ms": 1.864,
+        "cases": 3
+      },
+      "cases": [
+        {
+          "id": "fixture-01",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 3.488
+        },
+        {
+          "id": "fixture-02",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.718
+        },
+        {
+          "id": "fixture-03",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 3.113
+        },
+        {
+          "id": "fixture-04",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.502
+        },
+        {
+          "id": "fixture-05",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.177
+        },
+        {
+          "id": "fixture-06",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.246
+        },
+        {
+          "id": "fixture-07",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.286
+        },
+        {
+          "id": "fixture-08",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.78
+        },
+        {
+          "id": "fixture-09",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds",
+              "metric:request_2xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.684
+        },
+        {
+          "id": "fixture-10",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds",
+              "metric:request_2xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.598
+        },
+        {
+          "id": "fixture-11",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "gate_reason": "unsupported_diagnosis",
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.342
+        },
+        {
+          "id": "fixture-12",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "gate_reason": "unsupported_diagnosis",
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.352
+        },
+        {
+          "id": "fixture-13",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "gate_reason": "unsupported_diagnosis",
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.303
+        },
+        {
+          "id": "fixture-14",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "gate_reason": "unsupported_diagnosis",
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.263
+        },
+        {
+          "id": "fixture-15",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.263
+        },
+        {
+          "id": "fixture-16",
+          "split": "development",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.734
+        },
+        {
+          "id": "fixture-17",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.151
+        },
+        {
+          "id": "fixture-18",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.246
+        },
+        {
+          "id": "fixture-19",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.361
+        },
+        {
+          "id": "fixture-20",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.049
+        },
+        {
+          "id": "fixture-21",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds",
+              "metric:request_2xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.044
+        },
+        {
+          "id": "fixture-22",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds",
+              "metric:request_2xx_delta"
+            ]
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.164
+        },
+        {
+          "id": "fixture-23",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "gate_reason": "unsupported_diagnosis",
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.491
+        },
+        {
+          "id": "fixture-24",
+          "split": "held_out",
+          "source": "synthetic",
+          "expected": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "actual": {
+            "outcome": "insufficient_evidence",
+            "cause": null,
+            "evidence": []
+          },
+          "gate_reason": "unsupported_diagnosis",
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 2.433
+        },
+        {
+          "id": "captured-healthy",
+          "split": "development",
+          "source": "captured",
+          "expected": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds",
+              "metric:request_2xx_delta",
+              "trace:2f73c8aab76d4ffebf115c0a91277e20"
+            ]
+          },
+          "actual": {
+            "outcome": "healthy",
+            "cause": null,
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 1.863
+        },
+        {
+          "id": "captured-pool",
+          "split": "development",
+          "source": "captured",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta",
+              "metric:pool_active_peak",
+              "metric:request_5xx_delta",
+              "trace:78146087e76b4ab5afd6ef6ff70f8b55",
+              "trace:21de9da869044155bbd906d924e849ca",
+              "trace:b39231cfdfd7465687192d7454049f4e",
+              "trace:872d4534af444af49c8266ad080bb764",
+              "trace:d777db63f45140dabd1ba71fda2ed764",
+              "trace:4a48138ad1c24c909e381bb6fc7ea641"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "connection_pool_exhaustion",
+            "evidence": [
+              "metric:pool_timeout_delta"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 1.864
+        },
+        {
+          "id": "captured-lock",
+          "split": "held_out",
+          "source": "captured",
+          "expected": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:product_lock_waiters_peak",
+              "metric:request_2xx_mean_seconds",
+              "trace:cea8a8983551471a9b680fc401067ffa"
+            ]
+          },
+          "actual": {
+            "outcome": "diagnosed",
+            "cause": "database_lock_contention",
+            "evidence": [
+              "metric:request_2xx_mean_seconds"
+            ]
+          },
+          "gate_reason": null,
+          "correct": true,
+          "valid_evidence": true,
+          "latency_ms": 3.013
+        }
+      ]
+    }
+  },
+  "engine": "deterministic",
+  "metadata": {},
+  "generated_at": "2026-12-09T11:59:30.190101+00:00",
+  "dataset_sha256": "fc21ec9aeba8d2446e000760c80859426f5c26b071fed1cec9cf34cfa87614f9",
+  "prompt_sha256": "4f01eb1db48b30675e40d1c227d1a423dfae3933476f794e538f37c6580c1edb"
+}

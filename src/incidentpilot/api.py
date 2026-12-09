@@ -5,11 +5,13 @@ from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
 import httpx
+from ollama import ResponseError
 from pydantic import BaseModel, Field
 
 from incidentpilot.agent import investigate
 from incidentpilot.approval import ApprovalStore
 from incidentpilot.models import Incident, Investigation
+from incidentpilot.orderflow import Analysis, Snapshot, investigate_snapshot
 from incidentpilot.simulator import get_incident, list_incidents
 
 
@@ -18,7 +20,7 @@ class Decision(BaseModel):
 
 
 def create_app(model: Any | None = None, database_path: str | Path | None = None, runbook_index: Any | None = None) -> FastAPI:
-    app = FastAPI(title="IncidentPilot", description="Synthetic incident response only")
+    app = FastAPI(title="IncidentPilot", description="Local incident simulation and read-only OrderFlow replay")
     db_path = Path(database_path or os.environ.get("INCIDENTPILOT_DB_PATH", "data/incidentpilot.db"))
     store = ApprovalStore(db_path)
 
@@ -31,6 +33,13 @@ def create_app(model: Any | None = None, database_path: str | Path | None = None
     @app.get("/health")
     def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    @app.post("/orderflow/analyze", response_model=Analysis)
+    def analyze_orderflow(snapshot: Snapshot) -> Analysis:
+        try:
+            return investigate_snapshot(snapshot, model)
+        except (ImportError, ConnectionError, OSError, httpx.HTTPError, ResponseError) as exc:
+            raise HTTPException(status_code=503, detail="OrderFlow replay runtime unavailable") from exc
 
     @app.get("/incidents", response_model=list[Incident])
     def incidents() -> list[Incident]:

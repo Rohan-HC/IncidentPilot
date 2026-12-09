@@ -1,0 +1,25 @@
+# Use as the second Compose file, with OrderFlow's compose.yaml first.
+services:
+  app:
+    container_name: !reset null
+    image: incidentpilot-lab-orderflow:local
+    ports: !override ["127.0.0.1:18080:8080"]
+    environment:
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: 3
+      SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT: 2000
+    restart: "no"
+  postgres:
+    container_name: !reset null
+    ports: !reset []
+  kafka:
+    container_name: !reset null
+    ports: !reset []
+  redis:
+    container_name: !reset null
+    ports: !reset []
+  prometheus:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:19090:9090"]
+  tempo:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:13200:3200"]

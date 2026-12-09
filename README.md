@@ -1,6 +1,24 @@
 # IncidentPilot
 
-IncidentPilot is a local, **simulated** incident response project. It is being built incrementally as an AI engineering portfolio piece. All metrics, logs, deployments, and remediation in this repo are synthetic. No production incident or operational impact is claimed.
+IncidentPilot is a local incident response project with a simulated approval workflow and read-only replay of controlled OrderFlow failures. The OrderFlow evaluation includes Prometheus measurements and OpenTelemetry trace IDs captured from a disposable Compose deployment.
+
+## OrderFlow triage and release checks
+
+The replay agent investigates `GET /api/products` through one read-only telemetry tool. It returns a structured cause, a healthy result, or an explicit abstention with evidence references. The original approval workflow continues to execute simulated actions.
+
+From the repository root, after installing `.[graph]`, run:
+
+```sh
+python -m incidentpilot.replay
+python -m incidentpilot.replay --profile candidate --check
+python -m incidentpilot.replay --profile degraded --check
+```
+
+The final command deliberately exits `1`. The pull request workflow runs both the candidate check and the negative control without model downloads.
+
+- [Follow the incident demo and capture fresh telemetry](lab/README.md)
+- [Read the evaluation and release decision](eval/orderflow/README.md)
+- [Inspect the versioned cases](eval/orderflow/cases.json)
 
 ## Project preview
 
@@ -19,7 +37,7 @@ The interactive FastAPI surface exposes the complete simulated workflow: inciden
 
 ## Why the boundary matters
 
-Tool calling means the LLM emits a structured request such as `get_metrics({"incident_id": "db-pool-001"})`. The application owns execution and decides whether that request is allowed. Here the dispatcher exposes only synthetic read-only observations and prevents a model from switching incident IDs mid-investigation. RAG retrieves candidate runbook passages; it does not prove a diagnosis. The separate policy path handles proposed corrective actions and explicit approval.
+Tool calling means the LLM emits a structured request such as `get_metrics({"incident_id": "db-pool-001"})`. The application owns execution and decides whether that request is allowed. The simulator dispatches read-only observations for the current incident ID. The OrderFlow graph exposes a bounded snapshot for the current case. RAG provides candidate runbook passages for the simulator. The separate policy path handles proposed corrective actions and explicit approval.
 
 ```text
 FastAPI -> LangGraph retrieve -> observe -> ChatOllama/Qwen3 <-> read-only dispatcher
