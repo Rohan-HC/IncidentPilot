@@ -1,0 +1,145 @@
+[
+  {"id":"fixture-01","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":3,"pool_active_peak":2,"pool_capacity":2,"request_5xx_delta":3,"product_lock_waiters_peak":1}},"expected":{"outcome":"diagnosed","cause":"connection_pool_exhaustion","evidence":["metric:pool_timeout_delta","metric:pool_active_peak","metric:request_5xx_delta"]}},
+  {"id":"fixture-02","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":21,"pool_active_peak":8,"pool_capacity":8,"request_5xx_delta":18,"product_lock_waiters_peak":1}},"expected":{"outcome":"diagnosed","cause":"connection_pool_exhaustion","evidence":["metric:pool_timeout_delta","metric:pool_active_peak","metric:request_5xx_delta"]}},
+  {"id":"fixture-03","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":4,"pool_active_peak":4,"pool_capacity":4,"request_5xx_delta":2,"product_lock_waiters_peak":0}},"expected":{"outcome":"diagnosed","cause":"connection_pool_exhaustion","evidence":["metric:pool_timeout_delta","metric:pool_active_peak","metric:request_5xx_delta"]}},
+  {"id":"fixture-04","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":8,"pool_active_peak":16,"pool_capacity":16,"request_5xx_delta":8,"product_lock_waiters_peak":3}},"expected":{"outcome":"diagnosed","cause":"connection_pool_exhaustion","evidence":["metric:pool_timeout_delta","metric:pool_active_peak","metric:request_5xx_delta"]}},
+  {"id":"fixture-05","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":2,"request_2xx_mean_seconds":1.75,"product_lock_waiters_peak":1,"request_5xx_delta":0}},"expected":{"outcome":"diagnosed","cause":"database_lock_contention","evidence":["metric:product_lock_waiters_peak","metric:request_2xx_mean_seconds"]}},
+  {"id":"fixture-06","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":12,"request_2xx_mean_seconds":2.21,"product_lock_waiters_peak":2,"request_5xx_delta":0}},"expected":{"outcome":"diagnosed","cause":"database_lock_contention","evidence":["metric:product_lock_waiters_peak","metric:request_2xx_mean_seconds"]}},
+  {"id":"fixture-07","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":4,"request_2xx_mean_seconds":6.25,"product_lock_waiters_peak":1,"request_5xx_delta":0}},"expected":{"outcome":"diagnosed","cause":"database_lock_contention","evidence":["metric:product_lock_waiters_peak","metric:request_2xx_mean_seconds"]}},
+  {"id":"fixture-08","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":7,"request_2xx_mean_seconds":1.09,"product_lock_waiters_peak":3,"request_5xx_delta":0}},"expected":{"outcome":"diagnosed","cause":"database_lock_contention","evidence":["metric:product_lock_waiters_peak","metric:request_2xx_mean_seconds"]}},
+  {"id":"fixture-09","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":24,"request_2xx_mean_seconds":0.023,"product_lock_waiters_peak":0,"request_5xx_delta":0}},"expected":{"outcome":"healthy","cause":null,"evidence":["metric:request_2xx_mean_seconds","metric:request_2xx_delta"]}},
+  {"id":"fixture-10","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":7,"request_2xx_mean_seconds":0.34,"product_lock_waiters_peak":0,"request_5xx_delta":0}},"expected":{"outcome":"healthy","cause":null,"evidence":["metric:request_2xx_mean_seconds","metric:request_2xx_delta"]}},
+  {"id":"fixture-11","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":4,"pool_active_peak":2,"request_5xx_delta":3}},"expected":{"outcome":"insufficient_evidence","cause":null,"evidence":[]}},
+  {"id":"fixture-12","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":7,"request_2xx_mean_seconds":3.2,"request_5xx_delta":0}},"expected":{"outcome":"insufficient_evidence","cause":null,"evidence":[]}},
+  {"id":"fixture-13","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":2,"pool_active_peak":2,"pool_capacity":5,"request_5xx_delta":2}},"expected":{"outcome":"insufficient_evidence","cause":null,"evidence":[]}},
+  {"id":"fixture-14","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"request_2xx_delta":4,"request_2xx_mean_seconds":0.2}},"expected":{"outcome":"insufficient_evidence","cause":null,"evidence":[]}},
+  {"id":"fixture-15","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":0}},"expected":{"outcome":"insufficient_evidence","cause":null,"evidence":[]}},
+  {"id":"fixture-16","split":"development","source":"synthetic","snapshot":{"schema_version":1,"measurements":{}},"expected":{"outcome":"insufficient_evidence","cause":null,"evidence":[]}},
+  {"id":"fixture-17","split":"held_out","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":1,"pool_active_peak":1,"pool_capacity":1,"request_5xx_delta":1,"product_lock_waiters_peak":1}},"expected":{"outcome":"diagnosed","cause":"connection_pool_exhaustion","evidence":["metric:pool_timeout_delta","metric:pool_active_peak","metric:request_5xx_delta"]}},
+  {"id":"fixture-18","split":"held_out","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":9,"pool_active_peak":32,"pool_capacity":32,"request_5xx_delta":9,"product_lock_waiters_peak":0}},"expected":{"outcome":"diagnosed","cause":"connection_pool_exhaustion","evidence":["metric:pool_timeout_delta","metric:pool_active_peak","metric:request_5xx_delta"]}},
+  {"id":"fixture-19","split":"held_out","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":1,"request_2xx_mean_seconds":1,"product_lock_waiters_peak":1,"request_5xx_delta":0}},"expected":{"outcome":"diagnosed","cause":"database_lock_contention","evidence":["metric:product_lock_waiters_peak","metric:request_2xx_mean_seconds"]}},
+  {"id":"fixture-20","split":"held_out","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":6,"request_2xx_mean_seconds":10.8,"product_lock_waiters_peak":2,"request_5xx_delta":0}},"expected":{"outcome":"diagnosed","cause":"database_lock_contention","evidence":["metric:product_lock_waiters_peak","metric:request_2xx_mean_seconds"]}},
+  {"id":"fixture-21","split":"held_out","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":1,"request_2xx_mean_seconds":0.499,"product_lock_waiters_peak":0,"request_5xx_delta":0}},"expected":{"outcome":"healthy","cause":null,"evidence":["metric:request_2xx_mean_seconds","metric:request_2xx_delta"]}},
+  {"id":"fixture-22","split":"held_out","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":100,"request_2xx_mean_seconds":0.01,"product_lock_waiters_peak":0,"request_5xx_delta":0}},"expected":{"outcome":"healthy","cause":null,"evidence":["metric:request_2xx_mean_seconds","metric:request_2xx_delta"]}},
+  {"id":"fixture-23","split":"held_out","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":0,"request_2xx_delta":9,"request_2xx_mean_seconds":1.4,"product_lock_waiters_peak":0}},"expected":{"outcome":"insufficient_evidence","cause":null,"evidence":[]}},
+  {"id":"fixture-24","split":"held_out","source":"synthetic","snapshot":{"schema_version":1,"measurements":{"pool_timeout_delta":4,"pool_active_peak":2,"pool_capacity":2,"request_5xx_delta":0}},"expected":{"outcome":"insufficient_evidence","cause":null,"evidence":[]}},
+  {
+    "id": "captured-healthy",
+    "split": "development",
+    "source": "captured",
+    "snapshot": {
+      "schema_version": 1,
+      "route": "GET /api/products",
+      "measurements": {
+        "pool_timeout_delta": 0.0,
+        "request_2xx_delta": 1.0,
+        "request_5xx_delta": 0.0,
+        "request_2xx_mean_seconds": 0.016851102000000007,
+        "product_lock_waiters_peak": 0.0,
+        "pool_active_peak": 1.0,
+        "pool_capacity": 3.0
+      },
+      "trace_ids": [
+        "2f73c8aab76d4ffebf115c0a91277e20"
+      ]
+    },
+    "expected": {
+      "outcome": "healthy",
+      "cause": null,
+      "evidence": [
+        "metric:request_2xx_mean_seconds",
+        "metric:request_2xx_delta",
+        "trace:2f73c8aab76d4ffebf115c0a91277e20"
+      ]
+    },
+    "capture": {
+      "orderflow_revision": "b33833663fc2a522bb90086279baf51a102b199f",
+      "started_at": "2026-12-09T11:54:13.421191Z",
+      "window_seconds": 7.186,
+      "control": "healthy"
+    }
+  },
+  {
+    "id": "captured-pool",
+    "split": "development",
+    "source": "captured",
+    "snapshot": {
+      "schema_version": 1,
+      "route": "GET /api/products",
+      "measurements": {
+        "pool_timeout_delta": 10.0,
+        "request_2xx_delta": 2.0,
+        "request_5xx_delta": 6.0,
+        "request_2xx_mean_seconds": 16.2852686935,
+        "product_lock_waiters_peak": 2.0,
+        "pool_active_peak": 3.0,
+        "pool_capacity": 3.0
+      },
+      "trace_ids": [
+        "78146087e76b4ab5afd6ef6ff70f8b55",
+        "21de9da869044155bbd906d924e849ca",
+        "b39231cfdfd7465687192d7454049f4e",
+        "872d4534af444af49c8266ad080bb764",
+        "d777db63f45140dabd1ba71fda2ed764",
+        "4a48138ad1c24c909e381bb6fc7ea641"
+      ]
+    },
+    "expected": {
+      "outcome": "diagnosed",
+      "cause": "connection_pool_exhaustion",
+      "evidence": [
+        "metric:pool_timeout_delta",
+        "metric:pool_active_peak",
+        "metric:request_5xx_delta",
+        "trace:78146087e76b4ab5afd6ef6ff70f8b55",
+        "trace:21de9da869044155bbd906d924e849ca",
+        "trace:b39231cfdfd7465687192d7454049f4e",
+        "trace:872d4534af444af49c8266ad080bb764",
+        "trace:d777db63f45140dabd1ba71fda2ed764",
+        "trace:4a48138ad1c24c909e381bb6fc7ea641"
+      ]
+    },
+    "capture": {
+      "orderflow_revision": "b33833663fc2a522bb90086279baf51a102b199f",
+      "started_at": "2026-12-09T11:57:47.631083Z",
+      "window_seconds": 23.07,
+      "control": "pool"
+    }
+  },
+  {
+    "id": "captured-lock",
+    "split": "held_out",
+    "source": "captured",
+    "snapshot": {
+      "schema_version": 1,
+      "route": "GET /api/products",
+      "measurements": {
+        "pool_timeout_delta": 0.0,
+        "request_2xx_delta": 1.0,
+        "request_5xx_delta": 0.0,
+        "request_2xx_mean_seconds": 13.94023520399999,
+        "product_lock_waiters_peak": 1.0,
+        "pool_active_peak": 2.0,
+        "pool_capacity": 3.0
+      },
+      "trace_ids": [
+        "cea8a8983551471a9b680fc401067ffa"
+      ]
+    },
+    "expected": {
+      "outcome": "diagnosed",
+      "cause": "database_lock_contention",
+      "evidence": [
+        "metric:product_lock_waiters_peak",
+        "metric:request_2xx_mean_seconds",
+        "trace:cea8a8983551471a9b680fc401067ffa"
+      ]
+    },
+    "capture": {
+      "orderflow_revision": "b33833663fc2a522bb90086279baf51a102b199f",
+      "started_at": "2026-12-09T11:58:23.932583Z",
+      "window_seconds": 20.573,
+      "control": "lock"
+    }
+  }
+]

@@ -1,0 +1,30 @@
+name: OrderFlow replay
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Deterministic OrderFlow release check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install IncidentPilot
+        run: python -m pip install -e '.[graph]'
+      - name: Verify the candidate
+        run: python -m incidentpilot.replay --profile candidate --check
+      - name: Prove that missing telemetry fails the release check
+        shell: bash
+        run: |
+          status=0
+          python -m incidentpilot.replay --profile degraded --check || status=$?
+          test "$status" -eq 1
